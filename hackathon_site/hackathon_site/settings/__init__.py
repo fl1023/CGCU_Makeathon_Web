@@ -205,7 +205,7 @@ REST_FRAMEWORK = {
 
 LANGUAGE_CODE = "en-us"
 
-TIME_ZONE = "America/Toronto"
+TIME_ZONE = "Europe/London"
 TZ_INFO = pytz.timezone(TIME_ZONE)
 
 USE_I18N = True
@@ -289,17 +289,17 @@ LOGGING = {
 }
 
 # Event specific settings
-HACKATHON_NAME = "CoolHacks"
-DEFAULT_FROM_EMAIL = "webmaster@localhost"
+HACKATHON_NAME = "Extreme Engineering Challenge"
+DEFAULT_FROM_EMAIL = "cgcu@imperial.ac.uk"
 CONTACT_EMAIL = DEFAULT_FROM_EMAIL
-HSS_ADMIN_EMAIL = "hardware@newhacks.ca"
+HSS_ADMIN_EMAIL = "cgcu@imperial.ac.uk"
 
-REGISTRATION_OPEN_DATE = datetime(2020, 9, 1, tzinfo=TZ_INFO)
-REGISTRATION_CLOSE_DATE = datetime(2023, 9, 30, tzinfo=TZ_INFO)
-EVENT_START_DATE = datetime(2023, 10, 10, 10, 0, 0, tzinfo=TZ_INFO)
-EVENT_END_DATE = datetime(2023, 10, 11, 17, 0, 0, tzinfo=TZ_INFO)
-HARDWARE_SIGN_OUT_START_DATE = datetime(2020, 9, 1, tzinfo=TZ_INFO)
-HARDWARE_SIGN_OUT_END_DATE = datetime(2024, 9, 30, tzinfo=TZ_INFO)
+REGISTRATION_OPEN_DATE = datetime(2026, 2, 1, tzinfo=TZ_INFO)
+REGISTRATION_CLOSE_DATE = datetime(2026, 2, 19, 23, 59, 59, tzinfo=TZ_INFO)
+EVENT_START_DATE = datetime(2026, 2, 21, 9, 0, 0, tzinfo=TZ_INFO)
+EVENT_END_DATE = datetime(2026, 2, 22, 18, 0, 0, tzinfo=TZ_INFO)
+HARDWARE_SIGN_OUT_START_DATE = datetime(2026, 2, 21, tzinfo=TZ_INFO)
+HARDWARE_SIGN_OUT_END_DATE = datetime(2026, 2, 22, tzinfo=TZ_INFO)
 
 # Registration user requirements
 MINIMUM_AGE = 14
@@ -309,8 +309,8 @@ ACCOUNT_ACTIVATION_DAYS = 7
 RSVP_DAYS = 7
 
 # Team requirements
-MIN_MEMBERS = 2
-MAX_MEMBERS = 4
+MIN_MEMBERS = 3
+MAX_MEMBERS = 5
 
 # The time at which waitlisted people will start being accepted into
 # the event. This usually happens an hour or two after the start of
@@ -321,11 +321,11 @@ WAITLISTED_ACCEPTANCE_START_TIME = EVENT_START_DATE + timedelta(hours=1)
 FINAL_REVIEW_RESPONSE_DATE = REGISTRATION_CLOSE_DATE + timedelta(days=7)
 
 # Links
-PARTICIPANT_PACKAGE_LINK = "#"
+PARTICIPANT_PACKAGE_LINK = "https://lnkd.in/e8adUW8u"
 
 # Note this is in the form (chat_room_name, chat_room_link)
 # Chat room name is such as the following: Slack, Discord
-CHAT_ROOM = ("Slack", "https://slack.com")
+CHAT_ROOM = ("WhatsApp", "https://lnkd.in/eqEziXfY")
 
 # Enable/Disable certain Features
 TEAMS = True
