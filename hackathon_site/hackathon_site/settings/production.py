@@ -7,7 +7,7 @@ import dj_database_url
 # Security settings
 DEBUG = False
 ALLOWED_HOSTS = [
-    'makeathon2026.cgcu.co.uk',
+    'makeathon.cgcu.co.uk',
     '.railway.app',  # Railway subdomain
     '.onrender.com',  # Render subdomain
 ]
@@ -39,10 +39,10 @@ X_FRAME_OPTIONS = 'DENY'
 
 # CORS settings for production
 CORS_ORIGIN_WHITELIST = [
-    'https://makeathon2026.cgcu.co.uk',
+    'https://makeathon.cgcu.co.uk',
 ]
 CORS_ORIGIN_REGEX_WHITELIST = [
-    r"^https://makeathon2026\.cgcu\.co\.uk$",
+    r"^https://makeathon\.cgcu\.co\.uk$",
 ]
 
 # ReCAPTCHA - Use environment variables
@@ -58,4 +58,4 @@ EMAIL_HOST_USER = os.environ.get('EMAIL_HOST_USER', DEFAULT_FROM_EMAIL)
 EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD', '')
 
 # HSS URL for production
-HSS_URL = "https://makeathon2026.cgcu.co.uk/"
+HSS_URL = "https://makeathon.cgcu.co.uk/"
