@@ -162,3 +162,7 @@ node_modules/
 
 # analytics
 hackathon_site/registration/analytics/data/
+
+# Static exports and archives
+static-export/
+*.zip
