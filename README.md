@@ -1,6 +1,6 @@
 # Extreme Engineering Challenge 2026
 
-Official website for the Extreme Engineering Challenge 2026 - Snowfield Rescue Edition, hosted by CGCU at Imperial College London.
+Official website for the Extreme Engineering Challenge 2026 - Snowfield Rescue Edition, hosted by CGCU at Imperial College London: https://makeathon.cgcu.co.uk/
 
 ![License](https://img.shields.io/badge/license-GPLv3-blue.svg)
 
