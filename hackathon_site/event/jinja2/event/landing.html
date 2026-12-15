@@ -10,9 +10,11 @@
 
 {% block nav_links %}
     <li><a href="#about">About</a></li>
+    <li><a href="#tracks">Tracks</a></li>
     <li><a href="#schedule">Schedule</a></li>
     <li><a href="#faq">FAQ</a></li>
     <li><a href="#sponsors">Sponsors</a></li>
+    <li><a href="#past-editions">Past Editions</a></li>
     <li><a href="#contact">Contact</a></li>
     {% if request.user.is_authenticated %}
         <li><a href="{{ url("event:dashboard") }}">Dashboard</a></li>                     
@@ -24,20 +26,27 @@
         <div class="hero-overlay"></div>
         <div class="container">
             <div class="section row" id="landing">
-                <div class="col s12 l8 hero-content">
-                    <h1 class="row header white-text">Extreme Engineering Challenge 2026</h1>
+                <div class="col s12 l9 hero-content">
+                    <span class="hero-badge">CGCU Sustainable Makeathon 2027</span>
+                    <h1 class="row header white-text">Extreme Engineering Challenge 2027</h1>
                     <div class="row">
-                        <h4 class="header s12 white-text">Snowfield Rescue Edition</h4>
+                        <h4 class="header s12">Deep Blue &amp; Ocean Frontier Edition</h4>
                     </div>
                     <div class="row">
                         <h5 class="white-text">CAGB, 6th Floor, Imperial College London</h5>
                         <h5 class="white-text">
-                            {# Update this logic if your event ends in a different month or year #}
-                            {{ localtime(event_start_date).strftime("%B %-d") }}-{{ localtime(event_end_date).strftime("%-d, %Y") }}
+                            {{ localtime(event_start_date).strftime("%B %-d") }}–{{ localtime(event_end_date).strftime("%-d, %Y") }}
+                            &nbsp;&middot;&nbsp; <span style="font-size: 1rem; opacity: 0.9;">(Induction &amp; Team Briefing: Fri 22 Jan, 18:00)</span>
                         </h5>
                     </div>
-                    <div class="row">
-                        <a href="https://imperial.us6.list-manage.com/track/click?u=f97c3fd2706264981d91d7356&id=7fbf71f1bd&e=54a3f1992c" class="btn-large waves-effect waves-light colorBtn" target="_blank" rel="noopener">Register Now</a>
+                    <div class="hero-highlights">
+                        <span class="hero-pill">3 Ocean Engineering Tracks</span>
+                        <span class="hero-pill">Open to All 8 Engineering Departments</span>
+                        <span class="hero-pill">Free Entry, Prototyping Materials &amp; All Meals</span>
+                    </div>
+                    <div class="row" style="margin-top: 10px;">
+                        <a href="https://imperial.us6.list-manage.com/track/click?u=f97c3fd2706264981d91d7356&id=7fbf71f1bd&e=54a3f1992c" class="btn-large waves-effect waves-light colorBtn" style="margin-right: 12px; margin-bottom: 10px;" target="_blank" rel="noopener">Register Now</a>
+                        <a href="#tracks" class="btn-large waves-effect waves-light outlineHeroBtn" style="margin-bottom: 10px;">Explore 2027 Tracks</a>
                     </div>
                 </div>
             </div>
@@ -47,20 +56,23 @@
 <div class="backgroundColorLanding">
 
     <div class="container">
-        <div class="section scrollspy" id="about">
+        <div class="section scrollspy" id="about" style="padding-top: 3rem;">
             <div class="row">
                 <div class="col m12 l7" id="aboutText">
-                    <h3 class="center">About the Challenge</h3>
+                    <h3 class="center">About the 2027 Challenge</h3>
 
                     <p class="center">
-                        Extreme Engineering Challenge is CGCU's flagship hardware makeathon, bringing together students from across engineering disciplines to design and prototype solutions inspired by extreme-condition scenarios. This year's theme, <strong>Snowfield Rescue</strong>, challenges participants to develop robust, practical engineering systems suitable for cold, high-risk environments. Teams will work intensively over a weekend to transform ideas into functioning prototypes.
+                        <strong>Extreme Engineering Challenge (CGCU Sustainable Makeathon 2027)</strong> is the City &amp; Guilds College Union's flagship multi-department sustainable engineering &amp; prototyping competition, designed to be accessible to students from <strong>all eight Engineering departments</strong> at Imperial College London.
                     </p>
                     <p class="center">
-                        The event emphasises <strong>rapid hardware prototyping</strong>, <strong>multidisciplinary collaboration</strong>, <strong>practical problem-solving under constraints</strong>, and <strong>iterative testing and refinement</strong>. With materials, food, and prototyping support provided, plus exclusive prizes and networking opportunities, this is your chance to engineer under extreme conditions.
+                        This year's <strong>Deep Blue &amp; Ocean Frontier Edition</strong> challenges teams to design, build, and test tangible prototypes tackling real-world marine sustainability, environmental monitoring, offshore infrastructure, and maritime resilience problems. Whether your strengths lie in structures, fluid dynamics, sustainable materials, chemical/environmental processes, bio-inspired systems, electronics, or software, every engineering discipline plays a vital role.
+                    </p>
+                    <p class="center">
+                        All prototyping materials, mechanical &amp; structural supplies, sensors, 3D printing &amp; lab demonstrator support, plus <strong>breakfast, lunch, dinner, and refreshments</strong> are provided completely free of charge.
                     </p>
                 </div>
 
-                <div class="col m12 l5 flexColCenter" id="countdown">
+                <div class="col m12 l5 flexColCenter" id="countdown" style="margin-top: 20px;">
                     <h3 class="center" id="countdownTitle"></h3>
                     <div class="countdown">
                         <div class="col countdownNum">
@@ -81,52 +93,233 @@
             </div>
         </div>
     </div>
-    <br /><br />
 
+    <!-- 2027 Challenge Tracks Section -->
     <div class="container">
-        <div class="section scrollspy" id="schedule">
+        <div class="section scrollspy" id="tracks" style="padding-top: 2rem;">
             <div class="row">
                 <div class="col s12 center">
-                    <h3 class="center">Schedule</h3>
-                    <img src="{{ static('event/images/eec2026/schedule2.jpg') }}" alt="EEC 2026 Schedule" style="max-width: 100%; height: auto; border-radius: 8px; margin: 1rem 0;" />
+                    <h3>2027 Challenge Tracks</h3>
+                    <p class="section-subtitle">
+                        Three broad, interdisciplinary ocean engineering tracks designed for students across Aeronautics, Bioengineering, Chemical, Civil &amp; Environmental, Computing, Design Engineering, Earth Science &amp; Engineering, EEE, Materials, and Mechanical Engineering.
+                    </p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col s12 m4">
+                    <div class="track-card track-1">
+                        <div>
+                            <span class="track-number">Track 01</span>
+                            <div class="track-title">Marine Mobility &amp; Vehicles</div>
+                            <p class="track-desc">
+                                Design and prototype innovative surface or underwater concepts—from hydrodynamic hulls, buoyant structures, and bio-inspired motion to clean propulsion and energy harvesting at sea.
+                            </p>
+                        </div>
+                        <div class="track-tags">
+                            <span class="track-tag">Hydrodynamics &amp; Structures</span>
+                            <span class="track-tag">Clean Propulsion</span>
+                            <span class="track-tag">Marine Systems</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col s12 m4">
+                    <div class="track-card track-2">
+                        <div>
+                            <span class="track-number">Track 02</span>
+                            <div class="track-title">Marine Environmental Monitoring</div>
+                            <p class="track-desc">
+                                Develop ocean sensing platforms, water-quality &amp; chemical filtration prototypes, microplastic capture mechanisms, or environmental data collection systems to protect marine ecosystems.
+                            </p>
+                        </div>
+                        <div class="track-tags">
+                            <span class="track-tag">Environmental &amp; Chemical</span>
+                            <span class="track-tag">Sensing &amp; Sampling</span>
+                            <span class="track-tag">Sustainability</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col s12 m4">
+                    <div class="track-card track-3">
+                        <div>
+                            <span class="track-number">Track 03</span>
+                            <div class="track-title">Ocean Safety &amp; Resilience</div>
+                            <p class="track-desc">
+                                Engineer rapid-response rescue devices, wave-resilient coastal &amp; offshore structures, corrosion-resistant materials, or emergency life-saving systems for extreme maritime conditions.
+                            </p>
+                        </div>
+                        <div class="track-tags">
+                            <span class="track-tag">Coastal &amp; Offshore</span>
+                            <span class="track-tag">Materials &amp; Safety</span>
+                            <span class="track-tag">Emergency Systems</span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
-    <br /><br />
 
+    <!-- 2027 Interactive HTML Schedule Section -->
     <div class="container">
-        <div class="section scrollspy" id="faq">
+        <div class="section scrollspy" id="schedule" style="padding-top: 2rem;">
+            <div class="row">
+                <div class="col s12 center">
+                    <h3 class="center">2027 Event Schedule</h3>
+                    <p class="section-subtitle">
+                        Mandatory safety induction &amp; team formation on Friday evening, followed by two full days of supervised hardware prototyping, testing, and judging over the weekend.
+                    </p>
+                </div>
+            </div>
+
+            <div class="row">
+                <!-- Friday -->
+                <div class="col s12 l4">
+                    <div class="schedule-day-card day-fri">
+                        <div class="schedule-day-header">
+                            <h4 class="schedule-day-title">Friday, 22 Jan</h4>
+                            <span class="schedule-day-badge">Induction &amp; Teams</span>
+                        </div>
+                        <div class="schedule-item">
+                            <div class="schedule-time">18:00</div>
+                            <div class="schedule-event-info">
+                                <div class="schedule-event-title">Check-In &amp; Registration</div>
+                                <div class="schedule-event-sub">CAGB Lecture Theatre (664 / 300) · Accessibility &amp; dietary confirmation</div>
+                            </div>
+                        </div>
+                        <div class="schedule-item">
+                            <div class="schedule-time">18:30</div>
+                            <div class="schedule-event-info">
+                                <div class="schedule-event-title">Challenge Briefing &amp; Safety Induction</div>
+                                <div class="schedule-event-sub">Track deep-dive, workspace rules, lab &amp; PPE induction</div>
+                            </div>
+                        </div>
+                        <div class="schedule-item">
+                            <div class="schedule-time">19:30</div>
+                            <div class="schedule-event-info">
+                                <div class="schedule-event-title">Team Allocation &amp; Icebreaker</div>
+                                <div class="schedule-event-sub">Meet your teammates (3–5 members) &amp; initial brainstorming</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Saturday -->
+                <div class="col s12 l4">
+                    <div class="schedule-day-card day-sat">
+                        <div class="schedule-day-header">
+                            <h4 class="schedule-day-title">Saturday, 23 Jan</h4>
+                            <span class="schedule-day-badge">Day 1: Build</span>
+                        </div>
+                        <div class="schedule-item">
+                            <div class="schedule-time">09:00</div>
+                            <div class="schedule-event-info">
+                                <div class="schedule-event-title">Workspaces Open &amp; Breakfast</div>
+                                <div class="schedule-event-sub">CAGB Workspaces &amp; Supervised Engineering Labs</div>
+                            </div>
+                        </div>
+                        <div class="schedule-item">
+                            <div class="schedule-time">09:30</div>
+                            <div class="schedule-event-info">
+                                <div class="schedule-event-title">Prototyping &amp; Hardware Sign-Out Begins</div>
+                                <div class="schedule-event-sub">Electronics, sensors, mechanical kits &amp; demonstrator support</div>
+                            </div>
+                        </div>
+                        <div class="schedule-item">
+                            <div class="schedule-time">12:30</div>
+                            <div class="schedule-event-info">
+                                <div class="schedule-event-title">Lunch Break</div>
+                                <div class="schedule-event-sub">Provided in designated non-lab dining areas</div>
+                            </div>
+                        </div>
+                        <div class="schedule-item">
+                            <div class="schedule-time">18:30</div>
+                            <div class="schedule-event-info">
+                                <div class="schedule-event-title">Dinner &amp; Evening Build Session</div>
+                                <div class="schedule-event-sub">Continued prototyping &amp; mentor check-ins</div>
+                            </div>
+                        </div>
+                        <div class="schedule-item">
+                            <div class="schedule-time">23:00</div>
+                            <div class="schedule-event-info">
+                                <div class="schedule-event-title">Workspaces Close (Hard Stop)</div>
+                                <div class="schedule-event-sub">Equipment isolation &amp; rest — no overnight building</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sunday -->
+                <div class="col s12 l4">
+                    <div class="schedule-day-card day-sun">
+                        <div class="schedule-day-header">
+                            <h4 class="schedule-day-title">Sunday, 24 Jan</h4>
+                            <span class="schedule-day-badge">Day 2: Demos &amp; Finale</span>
+                        </div>
+                        <div class="schedule-item">
+                            <div class="schedule-time">09:00</div>
+                            <div class="schedule-event-info">
+                                <div class="schedule-event-title">Workspaces Reopen &amp; Breakfast</div>
+                                <div class="schedule-event-sub">Resume build, integration &amp; calibration</div>
+                            </div>
+                        </div>
+                        <div class="schedule-item">
+                            <div class="schedule-time">12:30</div>
+                            <div class="schedule-event-info">
+                                <div class="schedule-event-title">Lunch Provided</div>
+                                <div class="schedule-event-sub">Final sprint before construction deadline</div>
+                            </div>
+                        </div>
+                        <div class="schedule-item">
+                            <div class="schedule-time">16:00</div>
+                            <div class="schedule-event-info">
+                                <div class="schedule-event-title">Construction Stops &amp; Safety Check</div>
+                                <div class="schedule-event-sub">All tools down; prototypes prepared for controlled testing</div>
+                            </div>
+                        </div>
+                        <div class="schedule-item">
+                            <div class="schedule-time">16:00 – 18:00</div>
+                            <div class="schedule-event-info">
+                                <div class="schedule-event-title">Prototype Demonstrations, Judging &amp; Awards</div>
+                                <div class="schedule-event-sub">Controlled tank/bench demos, presentations &amp; winner selection</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="container">
+        <div class="section scrollspy" id="faq" style="padding-top: 2rem;">
             <div class="row">
                 <div class="col s12 m12 center">
-                    <h3 class="center">FAQ</h3>
+                    <h3 class="center">Frequently Asked Questions</h3>
+                    <p class="section-subtitle">Everything you need to know before joining the 2027 Makeathon.</p>
                 </div>
                 <div class="col s12 m6">
                     <ul class="collapsible">
                         <li>
                             <div class="collapsible-header">
-                                What is a makeathon?
+                                What is the CGCU Sustainable Makeathon?
                             </div>
                             <div class="collapsible-body">
-                                <span>A makeathon is a hardware-focused event where teams build physical prototypes. Unlike software hackathons, you'll work with electronics, mechanical systems, sensors, and real materials to create tangible engineering solutions.</span>
+                                <span>It is CGCU's flagship hands-on engineering competition where multidisciplinary student teams design, build, and test physical prototypes over a weekend. For 2027, our ocean-themed tracks welcome solutions ranging from mechanical, civil, chemical, and materials engineering to bioengineering, electronics, and computing.</span>
                             </div>
                         </li>
                         <li>
                             <div class="collapsible-header">
-                                How much does it cost?
+                                Who can participate? Do I need prior prototyping experience?
                             </div>
                             <div class="collapsible-body">
-                                <span>The event is completely FREE! We provide all materials, prototyping support, food, refreshments, prizes, and exclusive merchandise.</span>
+                                <span>The challenge is open to all Imperial College London students across <strong>all eight Engineering departments</strong> and all year groups. No prior competition or workshop experience is needed—supervised lab demonstrators and Friday's induction will guide you step by step.</span>
                             </div>
                         </li>
                         <li>
                             <div class="collapsible-header">
-                                Do I need a team?
+                                How much does it cost to attend?
                             </div>
                             <div class="collapsible-body">
-                                <span>
-                                    You can apply individually or with a team (3-5 members). We'll help form teams during the icebreaker session on Friday 20 February if you're coming solo.
-                                </span>
+                                <span>Participation is completely <strong>FREE</strong>! We provide all prototyping hardware, sensors, electronics, tools, breakfast, lunch, dinner, snacks, and exclusive event merchandise.</span>
                             </div>
                         </li>
                     </ul>
@@ -136,21 +329,31 @@
                     <ul class="collapsible">
                         <li>
                             <div class="collapsible-header">
-                                Who can apply? What if I have no experience?
+                                Do I need a team before signing up?
                             </div>
                             <div class="collapsible-body">
                                 <span>
-                                    The event is open to all Imperial College students from any engineering discipline and year group. No prior competition experience is required! Optional pre-event sessions (16-19 Feb) will help you build relevant technical skills.
+                                    You can sign up either individually or with a team of 3–5 students. Team allocation takes place right after the Friday 22 January (18:00) induction briefing, so solo applicants will be matched into balanced interdisciplinary teams!
                                 </span>
                             </div>
                         </li>
                         <li>
                             <div class="collapsible-header">
-                                What equipment and support will be provided?
+                                What equipment, tools, and safety support are provided?
                             </div>
                             <div class="collapsible-body">
                                 <span>
-                                    We provide materials, prototyping tools, hardware components, and technical support throughout the event. Food and refreshments are included. Bring your laptop, chargers, and enthusiasm!
+                                    We provide low-voltage electronics, microcontrollers, sensors, actuators, mechanical assemblies, 3D printing, and supervised soldering/workshop tools with full PPE. Controlled water/tank testing is also available during Sunday's demonstrations under demonstrator supervision.
+                                </span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="collapsible-header">
+                                Is the makeathon overnight?
+                            </div>
+                            <div class="collapsible-body">
+                                <span>
+                                    To ensure participant wellbeing and lab safety, there is <strong>no overnight building</strong>. Workspaces run from 09:00 to 23:00 on Saturday 23 January and reopen at 09:00 on Sunday 24 January so everyone gets a proper night's rest.
                                 </span>
                             </div>
                         </li>
@@ -159,23 +362,21 @@
             </div>
         </div>
     </div>
-    <br /><br />
 
     <div class="container">
-        <div class="section scrollspy" id="sponsors">
+        <div class="section scrollspy" id="sponsors" style="padding-top: 2rem;">
             <div class="row">
-                <h3 class="center">Our Sponsor</h3>
+                <h3 class="center">Sponsors &amp; Partners</h3>
+                <p class="section-subtitle center">Supported by industry leaders and Imperial College London's engineering community.</p>
                 <div class="row sponsorImgs">
-                    <!-- Main Sponsor -->
-                    <div class="col s12 center" style="margin: 2rem 0;">
+                    <div class="col s12 center" style="margin: 1rem 0;">
                         <a href="https://www.mathworks.com/" rel="noopener" target="_blank">
-                            <img src="{{ static('event/images/sponsors/mathworks.png') }}" alt="MathWorks" style="max-width: 400px; width: 100%; height: auto;"/>
+                            <img src="{{ static('event/images/sponsors/mathworks.png') }}" alt="MathWorks" style="max-width: 380px; width: 100%; height: auto;"/>
                         </a>
                     </div>
-                    <br />
                 </div>
                 <p class="center">
-                    If you would like to sponsor us, feel free to reach out:
+                    Interested in sponsoring the 2027 Makeathon? Reach out to us at
                     <a href="mailto:guilds.sponsorship@imperial.ac.uk" class="hoverLink">guilds.sponsorship@imperial.ac.uk</a>
                 </p>
             </div>
@@ -183,71 +384,101 @@
     </div>
 
     <div class="container">
-        <div class="section">
+        <div class="section scrollspy" id="past-editions" style="padding-top: 2rem;">
             <div class="row">
-                <div class="col m12">
-                    <h3 class="center">2025 MAKEATHON stats</h3>
+                <div class="col m12 center">
+                    <h3 class="center">Past Editions &amp; Reviews (2024–2026)</h3>
+                    <p class="section-subtitle">
+                        Explore our previous Extreme Engineering Challenge makeathons at Imperial College London.
+                    </p>
                 </div>
             </div>
             <div class="row">
-                <div class="stat col m4 s6">
-                    <h4 class="stat-number">>120</h4>
-                    <h6 class="stat-type">Makers</h6>
+                <div class="col m3 s6">
+                    <div class="stat-card stat">
+                        <h4 class="stat-number">&gt;120</h4>
+                        <h6 class="stat-type">Makers per Edition</h6>
+                    </div>
                 </div>
-                <div class="stat col m4 s6">
-                    <h4 class="stat-number">>20</h4>
-                    <h6 class="stat-type">Projects</h6>
+                <div class="col m3 s6">
+                    <div class="stat-card stat">
+                        <h4 class="stat-number">&gt;20</h4>
+                        <h6 class="stat-type">Hardware Prototypes</h6>
+                    </div>
                 </div>
-                <div class="stat col m4 s6">
-                    <h4 class="stat-number">5</h4>
-                    <h6 class="stat-type">Sponsors</h6>
+                <div class="col m3 s6">
+                    <div class="stat-card stat">
+                        <h4 class="stat-number">8</h4>
+                        <h6 class="stat-type">Engineering Depts</h6>
+                    </div>
+                </div>
+                <div class="col m3 s6">
+                    <div class="stat-card stat">
+                        <h4 class="stat-number">4th</h4>
+                        <h6 class="stat-type">Annual Edition in 2027</h6>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row" style="margin-top: 16px;">
+                <div class="col s12 m6">
+                    <div class="edition-card">
+                        <div class="edition-thumb" style="background-image: url('{{ static('event/images/eec2026/hero-banner.jpg') }}');">
+                            <span class="edition-year-badge">2026 Edition &middot; Feb 21–22, 2026</span>
+                        </div>
+                        <div class="edition-body">
+                            <div>
+                                <h4 class="edition-title">2026 Makeathon Review: Snowfield Rescue Edition</h4>
+                                <p class="edition-desc">
+                                    Hosted at CAGB 6th Floor and sponsored by MathWorks, teams designed and built cold-weather &amp; alpine rescue prototypes across a full weekend of rapid prototyping.
+                                </p>
+                            </div>
+                            <a href="2026.html#edition-2026" class="edition-link">View 2026 Makeathon Review &amp; Schedule &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col s12 m6">
+                    <div class="edition-card">
+                        <div class="edition-thumb" style="background-image: url('{{ static('event/images/eec2026/event-photos/lastyear1.png') }}');">
+                            <span class="edition-year-badge" style="background: #0077b6;">2025 Edition &middot; Feb 2025</span>
+                        </div>
+                        <div class="edition-body">
+                            <div>
+                                <h4 class="edition-title">2025 Makeathon Review &amp; Photo Gallery</h4>
+                                <p class="edition-desc">
+                                    Over 120 student makers across more than 20 multidisciplinary teams built functioning hardware prototypes with 5 industry sponsors.
+                                </p>
+                            </div>
+                            <a href="2026.html#edition-2025" class="edition-link">View 2025 Photos &amp; Highlights &rarr;</a>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
-
-    {# Temporarily hidden: Past year video section
-    <div class="container section">
-        <div class="s12 m8 flexColCenter">
-            <h3 class="center">Check out last year!</h3>
-            <iframe class="video center" src="https://www.youtube.com/embed/NpEaa2P7qZI" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-        </div>
-        <br /><br />
-    </div>
-    #}
-
-    <div class="carousel">
-        <!-- Past Event Photos -->
-        <a class="carousel-item"><img src="{{ static('event/images/eec2026/event-photos/lastyear1.png') }}" alt="Past Event - Team Collaboration"/></a>
-        <a class="carousel-item"><img src="{{ static('event/images/eec2026/event-photos/lastyear2.png') }}" alt="Past Event - Building Prototypes"/></a>
-        <a class="carousel-item"><img src="{{ static('event/images/eec2026/event-photos/lastyear3.png') }}" alt="Past Event - Workshop"/></a>
-        <a class="carousel-item"><img src="{{ static('event/images/eec2026/event-photos/lastyear4.png') }}" alt="Past Event - Testing"/></a>
-        <a class="carousel-item"><img src="{{ static('event/images/eec2026/event-photos/lastyear5.png') }}" alt="Past Event - Presentations"/></a>
-        <a class="carousel-item"><img src="{{ static('event/images/eec2026/event-photos/lastyear6.png') }}" alt="Past Event - Finals"/></a>
-        <a class="carousel-item"><img src="{{ static('event/images/eec2026/event-photos/lastyear7.png') }}" alt="Past Event - Awards"/></a>
     </div>
 </div>
 
 <footer class="page-footer primaryColor">
     <div class="container scrollspy" id="contact">
-        <h3 class="row center">Contact Us</h3>
+        <h3 class="row center white-text">Contact Us</h3>
 
-        <!-- To change the color of the icons, read the .contactBtns class in styles.scss -->
         <div class="row center contactBtns">
             <a href="mailto:guilds.events@imperial.ac.uk" class="waves-effect waves-light" rel="noopener" target="_blank"><img src="{{ static('event/images/social/email.svg') }}" alt="Email" /></a>
-            <a href="https://imperial.us6.list-manage.com/track/click?u=f97c3fd2706264981d91d7356&id=7a6374f989&e=54a3f1992c" class="waves-effect waves-light" rel="noopener" target="_blank"><img src="{{ static('event/images/social/whatsapp.svg') }}" alt="WhatsApp Group" /></a>
             <a href="https://cgcu.co.uk/" class="waves-effect waves-light" rel="noopener" target="_blank"><img src="{{ static('event/images/social/website.svg') }}" alt="CGCU Website" /></a>
             <a href="https://www.instagram.com/ic_cgcu/" class="waves-effect waves-light" rel="noopener" target="_blank"><img src="{{ static('event/images/social/instagram.svg') }}" alt="Instagram"/></a>
             <a href="https://www.linkedin.com/company/city-and-guilds-college-union/" class="waves-effect waves-light" rel="noopener" target="_blank"><img src="{{ static('event/images/social/linkedin.svg') }}" alt="LinkedIn"/></a>
         </div>
 
-        <p class="center">Join our <a class="hoverLink" href="https://imperial.us6.list-manage.com/track/click?u=f97c3fd2706264981d91d7356&id=7a6374f989&e=54a3f1992c" rel="noopener" target="_blank">WhatsApp Group</a> for updates and discussions!</p>
+        <p class="center" style="color: #cfe8f3; padding-bottom: 16px;">
+            Questions about the 2027 Makeathon? Email us at <a class="hoverLink" style="color: #90e0ef;" href="mailto:guilds.events@imperial.ac.uk">guilds.events@imperial.ac.uk</a>
+        </p>
     </div>
     <div class="footer-copyright center">
         <div class="container">
-            Copyright © {{ localtime(event_end_date).strftime("%Y") }} The City & Guilds College Union (CGCU) · Imperial College London
+            Copyright © {{ localtime(event_end_date).strftime("%Y") }} The City &amp; Guilds College Union (CGCU) · Imperial College London
             <br />
-            Website built by Yuchen Liu · Based on <a href="https://github.com/ieeeuoft/hackathon-template.git" rel="noopener" target="_blank">ieeeuoft/hackathon-template</a> (GPL-3.0)
+            Based on <a href="https://github.com/ieeeuoft/hackathon-template.git" rel="noopener" target="_blank" style="color: #90e0ef;">ieeeuoft/hackathon-template</a> (GPL-3.0)
         </div>
     </div>
 </footer>

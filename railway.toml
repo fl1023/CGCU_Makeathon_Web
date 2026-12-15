@@ -3,6 +3,6 @@ builder = "nixpacks"
 buildCommand = "python hackathon_site/manage.py collectstatic --noinput"
 
 [deploy]
-startCommand = "gunicorn --bind 0.0.0.0:$PORT --workers 3 --chdir hackathon_site hackathon_site.wsgi:application"
+startCommand = "python hackathon_site/manage.py migrate --noinput && gunicorn --bind 0.0.0.0:$PORT --workers 3 --chdir hackathon_site hackathon_site.wsgi:application"
 restartPolicyType = "on_failure"
 restartPolicyMaxRetries = 10

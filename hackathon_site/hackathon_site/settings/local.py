@@ -1,6 +1,11 @@
 """
 Local development settings - uses SQLite and skips Redis.
 """
+import os
+
+os.environ.setdefault("DEBUG", "1")
+os.environ.setdefault("SECRET_KEY", "dev-insecure-secret-key-cgcu-makeathon-2026")
+
 from hackathon_site.settings import *
 
 # Override database to use SQLite for simple local development

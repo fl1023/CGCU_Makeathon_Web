@@ -3,6 +3,7 @@ import mimetypes
 from pathlib import Path
 
 from django.conf import settings
+from django.contrib.auth import login
 from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
 from django.db import transaction
 from django.http import HttpResponseBadRequest, FileResponse, Http404
@@ -37,6 +38,24 @@ class SignUpView(RegistrationView):
 
     def registration_allowed(self):
         return is_registration_open()
+
+    def register(self, form):
+        if settings.IN_TESTING or getattr(settings, "REQUIRE_EMAIL_ACTIVATION", False):
+            return super().register(form)
+        new_user = form.save(commit=False)
+        new_user.is_active = True
+        new_user.save()
+        login(
+            self.request,
+            new_user,
+            backend="django.contrib.auth.backends.ModelBackend",
+        )
+        return new_user
+
+    def get_success_url(self, user=None):
+        if settings.IN_TESTING or getattr(settings, "REQUIRE_EMAIL_ACTIVATION", False):
+            return super().get_success_url(user)
+        return reverse_lazy("event:dashboard")
 
     def send_activation_email(self, user):
         """

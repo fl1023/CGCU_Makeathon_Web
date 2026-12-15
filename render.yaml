@@ -4,7 +4,7 @@ services:
     env: python
     region: frankfurt  # or oregon/singapore based on your location
     plan: free
-    buildCommand: "pip install -r hackathon_site/requirements.txt && python hackathon_site/manage.py collectstatic --noinput"
+    buildCommand: "pip install -r hackathon_site/requirements.txt && python hackathon_site/manage.py collectstatic --noinput && python hackathon_site/manage.py migrate --noinput"
     startCommand: "gunicorn --bind 0.0.0.0:$PORT --workers 3 --chdir hackathon_site hackathon_site.wsgi:application"
     envVars:
       - key: PYTHON_VERSION

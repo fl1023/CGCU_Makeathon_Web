@@ -150,8 +150,7 @@ hackathon_site/emails/
 # Database persistent data
 development/.postgres-data/
 
-# CSS Files
-hackathon_site/**/*.css
+# CSS Source Maps
 hackathon_site/**/*.css.map
 
 # node_modules, found outside the react app

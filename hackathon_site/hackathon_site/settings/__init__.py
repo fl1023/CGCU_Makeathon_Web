@@ -27,7 +27,7 @@ BASE_DIR = Path(__file__).resolve(strict=True).parent.parent.parent
 # See https://docs.djangoproject.com/en/3.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = os.environ["SECRET_KEY"]
+SECRET_KEY = os.environ.get("SECRET_KEY", "dev-insecure-secret-key-cgcu-makeathon-2026")
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = bool(int(os.environ.get("DEBUG", 0)))
@@ -294,12 +294,15 @@ DEFAULT_FROM_EMAIL = "cgcu@imperial.ac.uk"
 CONTACT_EMAIL = DEFAULT_FROM_EMAIL
 HSS_ADMIN_EMAIL = "cgcu@imperial.ac.uk"
 
-REGISTRATION_OPEN_DATE = datetime(2026, 2, 1, tzinfo=TZ_INFO)
-REGISTRATION_CLOSE_DATE = datetime(2026, 2, 19, 23, 59, 59, tzinfo=TZ_INFO)
-EVENT_START_DATE = datetime(2026, 2, 21, 9, 0, 0, tzinfo=TZ_INFO)
-EVENT_END_DATE = datetime(2026, 2, 22, 18, 0, 0, tzinfo=TZ_INFO)
-HARDWARE_SIGN_OUT_START_DATE = datetime(2026, 2, 21, tzinfo=TZ_INFO)
-HARDWARE_SIGN_OUT_END_DATE = datetime(2026, 2, 22, tzinfo=TZ_INFO)
+REGISTRATION_OPEN_DATE = datetime(2026, 12, 1, tzinfo=TZ_INFO)
+REGISTRATION_CLOSE_DATE = datetime(2027, 1, 20, 23, 59, 59, tzinfo=TZ_INFO)
+EVENT_START_DATE = datetime(2027, 1, 23, 9, 0, 0, tzinfo=TZ_INFO)
+EVENT_END_DATE = datetime(2027, 1, 24, 18, 0, 0, tzinfo=TZ_INFO)
+HARDWARE_SIGN_OUT_START_DATE = datetime(2027, 1, 23, tzinfo=TZ_INFO)
+HARDWARE_SIGN_OUT_END_DATE = datetime(2027, 1, 24, tzinfo=TZ_INFO)
+
+# Allow immediate account activation and login without waiting for an activation email
+REQUIRE_EMAIL_ACTIVATION = bool(int(os.environ.get("REQUIRE_EMAIL_ACTIVATION", 0)))
 
 # Registration user requirements
 MINIMUM_AGE = 14

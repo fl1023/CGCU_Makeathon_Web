@@ -23,16 +23,29 @@
     <body>
         <nav class="navbar primaryColor" role="navigation">
             <div class="nav-wrapper" style="padding: 0 20px;">
-                <a href="{{ url("event:index") }}" class="logoNav-link" style="position: absolute; top: 0; left: 0; padding: 0; margin: 0;"><video src="{{ static('event/images/eec2026/logo-animation.mp4') }}" class="logoNav" autoplay loop muted playsinline></video></a>
+                <a href="{{ url("event:index") }}" class="logoNav-link" style="position: absolute; top: 0; left: 16px; height: 64px; padding: 0; margin: 0; display: flex; align-items: center;"><video src="{{ static('event/images/eec2026/logo-animation.mp4') }}" class="logoNav" style="height: 52px; max-height: 52px; width: auto;" autoplay loop muted playsinline></video></a>
 
                 {% block nav %}
                     <ul class="right hide-on-med-and-down">
                         {% block nav_links %}{% endblock %}
+
+                        {% block nav_logout_login_links %}
+                            {% if request.user.is_authenticated %}
+                                <li>
+                                    <a href="{{ url("event:logout") }}" class="btn-small waves-effect waves-light colorBtn">Logout</a>
+                                </li>
+                            {% else %}
+                                <li>
+                                    <a href="{{ url("event:login") }}" class="btn-small waves-effect waves-light colorBtn">Login</a>
+                                </li>
+                            {% endif %}
+                        {% endblock %}
                     </ul>
 
                     <ul id="nav-mobile" class="sidenav">
                         <li class="logoNavSide"><a href="{{ url("event:index") }}"><video src="{{ static('event/images/eec2026/logo-animation.mp4') }}" autoplay loop muted playsinline style="width: 100%; max-width: 200px;"></video></a></li>
                         {{ self.nav_links() }}
+                        {{ self.nav_logout_login_links() }}
                     </ul>
 
                     {% block mobile_nav_btn %}

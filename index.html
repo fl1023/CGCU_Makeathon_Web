@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.0"/>
+
+        <!-- Compiled and minified CSS for Materialize -->
+        <link rel="stylesheet" href="https://unpkg.ase.apple.com/materialize-css@1.0.0/dist/css/materialize.min.css" />
+
+        <title>Extreme Engineering Challenge 2027 | Deep Blue &amp; Ocean Frontier Edition</title>
+        <link rel="stylesheet" type="text/css" href="static/event/styles/css/styles.css" />
+        <style>
+            * { box-sizing: border-box; }
+            p { margin: 0; }
+            h3 { font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: #0a2540; }
+            body { margin: 0; font-size: 18px; color: #0d1b2a; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+            .backgroundColorLanding { background: linear-gradient(180deg, #eaf6fb 0%, #f4fbfe 50%, #e3f3fa 100%); min-height: 100vh; padding-bottom: 48px; }
+            .primaryColor { background-color: #0a2540 !important; }
+            .secondaryColor { background-color: #ff6b35 !important; }
+            .primaryText { color: #0a2540 !important; }
+            .secondaryText { color: #ff6b35 !important; }
+            .colorBtn {
+                display: inline-block; padding: 0 28px; height: 52px; line-height: 52px; text-decoration: none;
+                font-weight: 700 !important; text-align: center; text-transform: uppercase; letter-spacing: 0.5px;
+                color: #ffffff !important; background-color: #ff6b35 !important; border-radius: 8px !important;
+                box-shadow: 0 4px 14px rgba(255, 107, 53, 0.35) !important;
+            }
+            .colorBtn:hover { background-color: #e85a25 !important; }
+            .outlineHeroBtn {
+                display: inline-block; padding: 0 28px; height: 52px; line-height: 48px; text-decoration: none;
+                font-weight: 700 !important; text-align: center; text-transform: uppercase; letter-spacing: 0.5px;
+                color: #ffffff !important; background-color: rgba(255, 255, 255, 0.14) !important;
+                border: 2px solid rgba(144, 224, 239, 0.75) !important; border-radius: 8px !important;
+            }
+            .outlineHeroBtn:hover { background-color: rgba(0, 180, 216, 0.28) !important; }
+            .flexColCenter { display: flex; justify-content: flex-start; align-items: center; flex-direction: column; }
+            .hoverLink { font-weight: 600; color: #0077b6; }
+            .hoverLink:hover { text-decoration: underline; }
+            .logoNav-link { display: flex; align-items: center; height: 64px; max-width: 120px; overflow: hidden; }
+            .logoNav { height: 52px !important; max-height: 52px !important; width: auto !important; padding: 4px 0; display: block; }
+            .navbar { position: sticky; top: 0; z-index: 1100; box-shadow: 0 2px 12px rgba(6, 22, 38, 0.35); overflow: hidden; }
+            #nav-mobile.sidenav { transform: translateX(-105%); }
+            .hero-section {
+                position: relative; min-height: 92vh; background-size: cover; background-position: center;
+                background-repeat: no-repeat; display: flex; align-items: center;
+                background-color: #0a2540;
+            }
+            .hero-section .hero-overlay {
+                position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+                background: linear-gradient(135deg, rgba(6, 26, 46, 0.88) 0%, rgba(10, 37, 64, 0.78) 50%, rgba(0, 119, 182, 0.65) 100%);
+                z-index: 1;
+            }
+            .hero-section .container { position: relative; z-index: 2; }
+            .hero-section .hero-content { padding: 60px 20px; }
+            .hero-badge {
+                display: inline-block; padding: 6px 16px; border-radius: 999px;
+                background: rgba(0, 180, 216, 0.22); border: 1px solid rgba(144, 224, 239, 0.6);
+                color: #90e0ef; font-size: 0.95rem; font-weight: 700; letter-spacing: 0.8px;
+                text-transform: uppercase; margin-bottom: 16px;
+            }
+            .hero-section .hero-content h1,
+            .hero-section .hero-content h4,
+            .hero-section .hero-content h5 { text-shadow: 0 3px 12px rgba(0, 0, 0, 0.55); }
+            .hero-section .hero-content h1 { font-size: 3.4rem; font-weight: 800; margin-top: 8px; margin-bottom: 12px; line-height: 1.15; }
+            .hero-section .hero-content h4 { font-size: 2rem; font-weight: 600; color: #90e0ef !important; margin-top: 0; margin-bottom: 24px; }
+            .hero-section .hero-content h5 { font-size: 1.25rem; margin: 8px 0; font-weight: 500; }
+            .hero-highlights { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0 28px; }
+            .hero-pill {
+                background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.25);
+                color: #ffffff; padding: 6px 14px; border-radius: 8px; font-size: 0.95rem; font-weight: 600;
+            }
+            .section-subtitle { color: #3d5a73; max-width: 740px; margin: 8px auto 32px; font-size: 1.1rem; line-height: 1.6; }
+            #aboutText p { margin: 18px 0; line-height: 1.65; }
+            .countdown { display: flex; justify-content: center; align-items: center; flex-direction: row; }
+            .countdownDays { margin-top: 16px; font-size: 26px; font-weight: 700; color: #0a2540; }
+            .countdownNum {
+                width: 78px; height: 129px; border-radius: 12px; font-weight: bold; font-size: 96px;
+                color: #ffffff; text-align: center; background: linear-gradient(180deg, #0077b6 0%, #0a2540 100%);
+                box-shadow: 0 6px 16px rgba(10, 37, 64, 0.22); display: flex; flex-direction: column;
+                margin: 0 5px; padding: 0 !important;
+            }
+            .countdownWhiteLine { position: relative; top: 50%; width: 100%; border: 1.5px solid rgba(255, 255, 255, 0.35); }
+            #day1, #day2, #day3 { margin: -16px 0 0; }
+            .track-card {
+                background: #ffffff; border-radius: 16px; padding: 28px 24px; min-height: 330px;
+                box-shadow: 0 8px 24px rgba(10, 37, 64, 0.08); border-top: 6px solid #0077b6;
+                display: flex; flex-direction: column; justify-content: space-between; margin-bottom: 20px;
+            }
+            .track-card.track-2 { border-top-color: #00b4d8; }
+            .track-card.track-3 { border-top-color: #ff6b35; }
+            .track-number {
+                display: inline-block; font-size: 0.8rem; font-weight: 800; text-transform: uppercase;
+                letter-spacing: 1px; color: #0077b6; background: #e0f4fc; padding: 4px 12px;
+                border-radius: 999px; margin-bottom: 12px;
+            }
+            .track-card.track-3 .track-number { color: #d94e1f; background: #ffe8df; }
+            .track-title { font-size: 1.35rem; font-weight: 800; color: #0a2540; margin: 6px 0 12px; }
+            .track-desc { font-size: 1rem; color: #334e68; line-height: 1.55; margin-bottom: 16px; }
+            .track-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+            .track-tag {
+                font-size: 0.8rem; font-weight: 600; color: #0a2540; background: #f0f7fb;
+                border: 1px solid #cfe8f3; padding: 3px 10px; border-radius: 6px;
+            }
+            .schedule-day-card {
+                background: #ffffff; border-radius: 16px; padding: 24px 22px;
+                box-shadow: 0 8px 24px rgba(10, 37, 64, 0.08); margin-bottom: 24px;
+                border-left: 6px solid #0077b6; text-align: left;
+            }
+            .schedule-day-card.day-fri { border-left-color: #00b4d8; }
+            .schedule-day-card.day-sat { border-left-color: #0077b6; }
+            .schedule-day-card.day-sun { border-left-color: #ff6b35; }
+            .schedule-day-header {
+                display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+                border-bottom: 2px solid #eef6fa; padding-bottom: 12px; margin-bottom: 16px;
+            }
+            .schedule-day-title { font-size: 1.3rem; font-weight: 800; color: #0a2540; margin: 0; }
+            .schedule-day-badge {
+                font-size: 0.85rem; font-weight: 700; color: #0077b6; background: #e0f4fc;
+                padding: 4px 12px; border-radius: 999px;
+            }
+            .schedule-item { display: flex; align-items: flex-start; padding: 10px 0; border-bottom: 1px dashed #e2eff5; }
+            .schedule-item:last-child { border-bottom: none; }
+            .schedule-time { min-width: 115px; font-weight: 800; font-size: 0.95rem; color: #0077b6; padding-right: 12px; }
+            .schedule-event-info { flex: 1; }
+            .schedule-event-title { font-weight: 700; font-size: 1rem; color: #0d1b2a; }
+            .schedule-event-sub { font-size: 0.9rem; color: #526d82; margin-top: 2px; }
+            .stat-card {
+                background: #ffffff; border-radius: 14px; padding: 20px 16px;
+                box-shadow: 0 6px 18px rgba(10, 37, 64, 0.07); text-align: center; margin-bottom: 16px;
+            }
+            .stat { display: flex; align-items: center; flex-direction: column; }
+            .stat-number { margin: 6px 0; font-weight: 800; color: #0077b6; }
+            .collapsible, .collapsible-body, .collapsible-header { border: none; box-shadow: none; margin: 0; }
+            .collapsible li {
+                background: #ffffff; border-radius: 10px; margin-bottom: 12px !important;
+                box-shadow: 0 3px 10px rgba(10, 37, 64, 0.06); overflow: hidden;
+            }
+            .collapsible-header { background-color: #ffffff; font-weight: 700; color: #0a2540; padding: 16px 20px; cursor: pointer; }
+            .collapsible-body { background-color: #f8fcff; padding: 16px 20px; color: #334e68; line-height: 1.6; }
+
+            /* Past Editions Archive Cards & Gallery */
+            .edition-card {
+                background: #ffffff; border-radius: 16px; overflow: hidden;
+                box-shadow: 0 8px 24px rgba(10, 37, 64, 0.09); margin-bottom: 24px;
+                display: flex; flex-direction: column; justify-content: space-between;
+                min-height: 360px; transition: transform 0.2s ease, box-shadow 0.2s ease;
+            }
+            .edition-card:hover { transform: translateY(-4px); box-shadow: 0 14px 32px rgba(10, 37, 64, 0.15); }
+            .edition-thumb {
+                height: 165px; background-size: cover; background-position: center; position: relative;
+                display: flex; align-items: flex-end; padding: 14px 18px;
+            }
+            .edition-thumb::before {
+                content: ""; position: absolute; inset: 0;
+                background: linear-gradient(180deg, rgba(10,37,64,0.15) 0%, rgba(10,37,64,0.82) 100%);
+            }
+            .edition-year-badge {
+                position: relative; z-index: 1; background: #ff6b35; color: #fff;
+                font-size: 0.8rem; font-weight: 800; padding: 4px 12px; border-radius: 999px;
+                text-transform: uppercase; letter-spacing: 0.8px;
+            }
+            .edition-body { padding: 20px 22px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+            .edition-title { font-size: 1.25rem; font-weight: 800; color: #0a2540; margin: 0 0 8px; }
+            .edition-desc { font-size: 0.95rem; color: #334e68; line-height: 1.55; margin-bottom: 16px; }
+            .edition-link {
+                display: inline-block; font-weight: 700; font-size: 0.92rem; color: #0077b6;
+                text-decoration: none; padding: 8px 14px; border-radius: 8px; background: #e8f6fc;
+                text-align: center; transition: background 0.2s ease;
+            }
+            .edition-link:hover { background: #cfeef9; color: #0a2540; }
+
+            .past-photo-grid {
+                display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+                gap: 16px; margin-top: 12px;
+            }
+            .past-photo-card {
+                border-radius: 12px; overflow: hidden; height: 175px;
+                box-shadow: 0 4px 14px rgba(10, 37, 64, 0.1); background: #fff;
+            }
+            .past-photo-card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.3s ease; }
+            .past-photo-card:hover img { transform: scale(1.04); }
+
+            /* Interactive In-Page Past Edition Review Modal */
+            .archive-modal-backdrop {
+                display: none; position: fixed; inset: 0; background: rgba(6, 22, 38, 0.78);
+                z-index: 2000; align-items: center; justify-content: center; padding: 24px;
+                backdrop-filter: blur(4px);
+            }
+            .archive-modal-backdrop.open { display: flex; }
+            .archive-modal {
+                background: #ffffff; border-radius: 18px; max-width: 960px; width: 100%;
+                max-height: 88vh; overflow-y: auto; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+                position: relative; animation: modalIn 0.2s ease-out;
+            }
+            @keyframes modalIn {
+                from { opacity: 0; transform: translateY(12px) scale(0.98); }
+                to { opacity: 1; transform: translateY(0) scale(1); }
+            }
+            .archive-modal-header {
+                position: sticky; top: 0; z-index: 10; background: #0a2540; color: #fff;
+                padding: 18px 28px; display: flex; align-items: center; justify-content: space-between;
+            }
+            .archive-modal-header h4 { margin: 0; font-size: 1.35rem; font-weight: 800; }
+            .archive-modal-close {
+                background: rgba(255, 255, 255, 0.15); border: none; color: #fff;
+                font-size: 1.2rem; font-weight: 800; width: 36px; height: 36px;
+                border-radius: 999px; cursor: pointer; line-height: 36px; text-align: center;
+            }
+            .archive-modal-close:hover { background: #ff6b35; }
+            .archive-modal-body { padding: 28px; }
+            .archive-gallery-grid {
+                display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+                gap: 14px; margin-top: 16px;
+            }
+            .archive-gallery-grid img {
+                width: 100%; height: 170px; object-fit: cover; border-radius: 10px;
+                box-shadow: 0 4px 12px rgba(10, 37, 64, 0.1);
+            }
+            button.edition-link { border: none; width: 100%; cursor: pointer; font-family: inherit; }
+
+            .contactBtns a { display: inline-block; border-radius: 100%; height: 50px; width: 50px; margin: 10px 15px 20px; }
+            .contactBtns a img { height: 100%; width: 100%; filter: invert(1); }
+        </style>
+
+        <script>
+            const registrationOpenDate = new Date("December 1, 2026, 00:00:00");
+            const registrationCloseDate = new Date("January 20, 2027, 23:59:59");
+            const eventStartDate = new Date("January 23, 2027, 09:00:00");
+        </script>
+    </head>
+    <body>
+        <nav class="navbar primaryColor" role="navigation">
+            <div class="nav-wrapper" style="padding: 0 20px;">
+                <a href="index.html" class="logoNav-link" style="position: absolute; top: 0; left: 16px; height: 64px; padding: 0; margin: 0; display: flex; align-items: center;">
+                    <video src="static/event/images/eec2026/logo-animation.mp4" class="logoNav" style="height: 52px; max-height: 52px; width: auto;" autoplay loop muted playsinline></video>
+                </a>
+
+                <ul class="right hide-on-med-and-down">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#tracks">Tracks</a></li>
+                    <li><a href="#schedule">Schedule</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#sponsors">Sponsors</a></li>
+                    <li><a href="#past-editions">Past Editions</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+
+                <ul id="nav-mobile" class="sidenav">
+                    <li class="logoNavSide">
+                        <a href="index.html">
+                            <video src="static/event/images/eec2026/logo-animation.mp4" autoplay loop muted playsinline style="width: 100%; max-width: 200px;"></video>
+                        </a>
+                    </li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#tracks">Tracks</a></li>
+                    <li><a href="#schedule">Schedule</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#sponsors">Sponsors</a></li>
+                    <li><a href="#past-editions">Past Editions</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+
+                <a href="#" data-target="nav-mobile" class="sidenav-trigger" aria-label="Menu">&#9776;</a>
+            </div>
+        </nav>
+
+        <div class="hero-section" style="background-image: url('static/event/images/eec2026/hero-banner.jpg');">
+            <div class="hero-overlay"></div>
+            <div class="container">
+                <div class="section row" id="landing">
+                    <div class="col s12 l9 hero-content">
+                        <span class="hero-badge">CGCU Sustainable Makeathon 2027</span>
+                        <h1 class="row header white-text">Extreme Engineering Challenge 2027</h1>
+                        <div class="row">
+                            <h4 class="header s12">Deep Blue &amp; Ocean Frontier Edition</h4>
+                        </div>
+                        <div class="row">
+                            <h5 class="white-text">&#128205; CAGB, 6th Floor, Imperial College London</h5>
+                            <h5 class="white-text">&#128197; January 23–24, 2027 &nbsp;&middot;&nbsp; <span style="font-size: 1rem; opacity: 0.9;">(Induction &amp; Team Briefing: Fri 22 Jan, 18:00)</span></h5>
+                        </div>
+                        <div class="hero-highlights">
+                            <span class="hero-pill">&#127754; 3 Ocean Engineering Tracks</span>
+                            <span class="hero-pill">&#9881;&#65039; Open to All 8 Engineering Departments</span>
+                            <span class="hero-pill">&#127869;&#65039; Free Entry, Prototyping Materials &amp; All Meals</span>
+                        </div>
+                        <div class="row" style="margin-top: 10px;">
+                            <a href="https://imperial.us6.list-manage.com/track/click?u=f97c3fd2706264981d91d7356&id=7fbf71f1bd&e=54a3f1992c" class="btn-large waves-effect waves-light colorBtn" style="margin-right: 12px; margin-bottom: 10px;" target="_blank" rel="noopener">Register Now</a>
+                            <a href="#tracks" class="btn-large waves-effect waves-light outlineHeroBtn" style="margin-bottom: 10px;">Explore 2027 Tracks</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="backgroundColorLanding">
+            <div class="container">
+                <div class="section scrollspy" id="about" style="padding-top: 3rem;">
+                    <div class="row">
+                        <div class="col m12 l7" id="aboutText">
+                            <h3 class="center">About the 2027 Challenge</h3>
+
+                            <p class="center">
+                                <strong>Extreme Engineering Challenge (CGCU Sustainable Makeathon 2027)</strong> is the City &amp; Guilds College Union's flagship multi-department sustainable engineering &amp; prototyping competition, designed to be accessible to students from <strong>all eight Engineering departments</strong> at Imperial College London.
+                            </p>
+                            <p class="center">
+                                This year's <strong>Deep Blue &amp; Ocean Frontier Edition</strong> challenges teams to design, build, and test tangible prototypes tackling real-world marine sustainability, environmental monitoring, offshore infrastructure, and maritime resilience problems. Whether your strengths lie in structures, fluid dynamics, sustainable materials, chemical/environmental processes, bio-inspired systems, electronics, or software, every engineering discipline plays a vital role.
+                            </p>
+                            <p class="center">
+                                All prototyping materials, mechanical &amp; structural supplies, sensors, 3D printing &amp; lab demonstrator support, plus <strong>breakfast, lunch, dinner, and refreshments</strong> are provided completely free of charge.
+                            </p>
+                        </div>
+
+                        <div class="col m12 l5 flexColCenter" id="countdown" style="margin-top: 20px;">
+                            <h3 class="center" id="countdownTitle"></h3>
+                            <div class="countdown">
+                                <div class="col countdownNum">
+                                    <div class="countdownWhiteLine"></div>
+                                    <p id="day1"></p>
+                                </div>
+                                <div class="col countdownNum">
+                                    <div class="countdownWhiteLine"></div>
+                                    <p id="day2"></p>
+                                </div>
+                                <div class="col countdownNum">
+                                    <div class="countdownWhiteLine"></div>
+                                    <p id="day3"></p>
+                                </div>
+                            </div>
+                            <div class="col center countdownDays" id="countdownUnit">Days</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2027 Challenge Tracks Section -->
+            <div class="container">
+                <div class="section scrollspy" id="tracks" style="padding-top: 2rem;">
+                    <div class="row">
+                        <div class="col s12 center">
+                            <h3>2027 Challenge Tracks</h3>
+                            <p class="section-subtitle">
+                                Three broad, interdisciplinary ocean engineering tracks designed for students across Aeronautics, Bioengineering, Chemical, Civil &amp; Environmental, Computing, Design Engineering, Earth Science &amp; Engineering, EEE, Materials, and Mechanical Engineering.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col s12 m4">
+                            <div class="track-card track-1">
+                                <div>
+                                    <span class="track-number">Track 01</span>
+                                    <div class="track-title">Marine Mobility &amp; Vehicles</div>
+                                    <p class="track-desc">
+                                        Design and prototype innovative surface or underwater concepts—from hydrodynamic hulls, buoyant structures, and bio-inspired motion to clean propulsion and energy harvesting at sea.
+                                    </p>
+                                </div>
+                                <div class="track-tags">
+                                    <span class="track-tag">Hydrodynamics &amp; Structures</span>
+                                    <span class="track-tag">Clean Propulsion</span>
+                                    <span class="track-tag">Marine Systems</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col s12 m4">
+                            <div class="track-card track-2">
+                                <div>
+                                    <span class="track-number">Track 02</span>
+                                    <div class="track-title">Marine Environmental Monitoring</div>
+                                    <p class="track-desc">
+                                        Develop ocean sensing platforms, water-quality &amp; chemical filtration prototypes, microplastic capture mechanisms, or environmental data collection systems to protect marine ecosystems.
+                                    </p>
+                                </div>
+                                <div class="track-tags">
+                                    <span class="track-tag">Environmental &amp; Chemical</span>
+                                    <span class="track-tag">Sensing &amp; Sampling</span>
+                                    <span class="track-tag">Sustainability</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col s12 m4">
+                            <div class="track-card track-3">
+                                <div>
+                                    <span class="track-number">Track 03</span>
+                                    <div class="track-title">Ocean Safety &amp; Resilience</div>
+                                    <p class="track-desc">
+                                        Engineer rapid-response rescue devices, wave-resilient coastal &amp; offshore structures, corrosion-resistant materials, or emergency life-saving systems for extreme maritime conditions.
+                                    </p>
+                                </div>
+                                <div class="track-tags">
+                                    <span class="track-tag">Coastal &amp; Offshore</span>
+                                    <span class="track-tag">Materials &amp; Safety</span>
+                                    <span class="track-tag">Emergency Systems</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2027 Interactive HTML Schedule Section -->
+            <div class="container">
+                <div class="section scrollspy" id="schedule" style="padding-top: 2rem;">
+                    <div class="row">
+                        <div class="col s12 center">
+                            <h3>2027 Event Schedule</h3>
+                            <p class="section-subtitle">
+                                Mandatory safety induction &amp; team formation on Friday evening, followed by two full days of supervised hardware prototyping, testing, and judging over the weekend.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <!-- Friday -->
+                        <div class="col s12 l4">
+                            <div class="schedule-day-card day-fri">
+                                <div class="schedule-day-header">
+                                    <h4 class="schedule-day-title">Friday, 22 Jan</h4>
+                                    <span class="schedule-day-badge">Induction &amp; Teams</span>
+                                </div>
+                                <div class="schedule-item">
+                                    <div class="schedule-time">18:00</div>
+                                    <div class="schedule-event-info">
+                                        <div class="schedule-event-title">Check-In &amp; Registration</div>
+                                        <div class="schedule-event-sub">CAGB Lecture Theatre (664 / 300) · Accessibility &amp; dietary confirmation</div>
+                                    </div>
+                                </div>
+                                <div class="schedule-item">
+                                    <div class="schedule-time">18:30</div>
+                                    <div class="schedule-event-info">
+                                        <div class="schedule-event-title">Challenge Briefing &amp; Safety Induction</div>
+                                        <div class="schedule-event-sub">Track deep-dive, workspace rules, lab &amp; PPE induction</div>
+                                    </div>
+                                </div>
+                                <div class="schedule-item">
+                                    <div class="schedule-time">19:30</div>
+                                    <div class="schedule-event-info">
+                                        <div class="schedule-event-title">Team Allocation &amp; Icebreaker</div>
+                                        <div class="schedule-event-sub">Meet your teammates (3–5 members) &amp; initial brainstorming</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Saturday -->
+                        <div class="col s12 l4">
+                            <div class="schedule-day-card day-sat">
+                                <div class="schedule-day-header">
+                                    <h4 class="schedule-day-title">Saturday, 23 Jan</h4>
+                                    <span class="schedule-day-badge">Day 1: Build</span>
+                                </div>
+                                <div class="schedule-item">
+                                    <div class="schedule-time">09:00</div>
+                                    <div class="schedule-event-info">
+                                        <div class="schedule-event-title">Workspaces Open &amp; Breakfast</div>
+                                        <div class="schedule-event-sub">CAGB Workspaces &amp; Supervised Engineering Labs</div>
+                                    </div>
+                                </div>
+                                <div class="schedule-item">
+                                    <div class="schedule-time">09:30</div>
+                                    <div class="schedule-event-info">
+                                        <div class="schedule-event-title">Prototyping &amp; Hardware Sign-Out Begins</div>
+                                        <div class="schedule-event-sub">Electronics, sensors, mechanical kits &amp; demonstrator support</div>
+                                    </div>
+                                </div>
+                                <div class="schedule-item">
+                                    <div class="schedule-time">12:30</div>
+                                    <div class="schedule-event-info">
+                                        <div class="schedule-event-title">Lunch Break</div>
+                                        <div class="schedule-event-sub">Provided in designated non-lab dining areas</div>
+                                    </div>
+                                </div>
+                                <div class="schedule-item">
+                                    <div class="schedule-time">18:30</div>
+                                    <div class="schedule-event-info">
+                                        <div class="schedule-event-title">Dinner &amp; Evening Build Session</div>
+                                        <div class="schedule-event-sub">Continued prototyping &amp; mentor check-ins</div>
+                                    </div>
+                                </div>
+                                <div class="schedule-item">
+                                    <div class="schedule-time">23:00</div>
+                                    <div class="schedule-event-info">
+                                        <div class="schedule-event-title">Workspaces Close (Hard Stop)</div>
+                                        <div class="schedule-event-sub">Equipment isolation &amp; rest — no overnight building</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sunday -->
+                        <div class="col s12 l4">
+                            <div class="schedule-day-card day-sun">
+                                <div class="schedule-day-header">
+                                    <h4 class="schedule-day-title">Sunday, 24 Jan</h4>
+                                    <span class="schedule-day-badge">Day 2: Demos &amp; Finale</span>
+                                </div>
+                                <div class="schedule-item">
+                                    <div class="schedule-time">09:00</div>
+                                    <div class="schedule-event-info">
+                                        <div class="schedule-event-title">Workspaces Reopen &amp; Breakfast</div>
+                                        <div class="schedule-event-sub">Resume build, integration &amp; calibration</div>
+                                    </div>
+                                </div>
+                                <div class="schedule-item">
+                                    <div class="schedule-time">12:30</div>
+                                    <div class="schedule-event-info">
+                                        <div class="schedule-event-title">Lunch Provided</div>
+                                        <div class="schedule-event-sub">Final sprint before construction deadline</div>
+                                    </div>
+                                </div>
+                                <div class="schedule-item">
+                                    <div class="schedule-time">16:00</div>
+                                    <div class="schedule-event-info">
+                                        <div class="schedule-event-title">Construction Stops &amp; Safety Check</div>
+                                        <div class="schedule-event-sub">All tools down; prototypes prepared for controlled testing</div>
+                                    </div>
+                                </div>
+                                <div class="schedule-item">
+                                    <div class="schedule-time">16:00 – 18:00</div>
+                                    <div class="schedule-event-info">
+                                        <div class="schedule-event-title">Prototype Demonstrations, Judging &amp; Awards</div>
+                                        <div class="schedule-event-sub">Controlled tank/bench demos, presentations &amp; winner selection</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ Section -->
+            <div class="container">
+                <div class="section scrollspy" id="faq" style="padding-top: 2rem;">
+                    <div class="row">
+                        <div class="col s12 m12 center">
+                            <h3 class="center">Frequently Asked Questions</h3>
+                            <p class="section-subtitle">Everything you need to know before joining the 2027 Makeathon.</p>
+                        </div>
+                        <div class="col s12 m6">
+                            <ul class="collapsible">
+                                <li>
+                                    <div class="collapsible-header">
+                                        What is the CGCU Sustainable Makeathon?
+                                    </div>
+                                    <div class="collapsible-body">
+                                        <span>It is CGCU's flagship hands-on engineering competition where multidisciplinary student teams design, build, and test physical prototypes over a weekend. For 2027, our ocean-themed tracks welcome solutions ranging from mechanical, civil, chemical, and materials engineering to bioengineering, electronics, and computing.</span>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="collapsible-header">
+                                        Who can participate? Do I need prior prototyping experience?
+                                    </div>
+                                    <div class="collapsible-body">
+                                        <span>The challenge is open to all Imperial College London students across <strong>all eight Engineering departments</strong> and all year groups. No prior competition or workshop experience is needed—supervised lab demonstrators and Friday's induction will guide you step by step.</span>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="collapsible-header">
+                                        How much does it cost to attend?
+                                    </div>
+                                    <div class="collapsible-body">
+                                        <span>Participation is completely <strong>FREE</strong>! We provide all prototyping hardware, sensors, electronics, tools, breakfast, lunch, dinner, snacks, and exclusive event merchandise.</span>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="col s12 m6">
+                            <ul class="collapsible">
+                                <li>
+                                    <div class="collapsible-header">
+                                        Do I need a team before signing up?
+                                    </div>
+                                    <div class="collapsible-body">
+                                        <span>You can sign up either individually or with a team of 3–5 students. Team allocation takes place right after the Friday 22 January (18:00) induction briefing, so solo applicants will be matched into balanced interdisciplinary teams!</span>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="collapsible-header">
+                                        What equipment, tools, and safety support are provided?
+                                    </div>
+                                    <div class="collapsible-body">
+                                        <span>We provide low-voltage electronics, microcontrollers, sensors, actuators, mechanical assemblies, 3D printing, and supervised soldering/workshop tools with full PPE. Controlled water/tank testing is also available during Sunday's demonstrations under demonstrator supervision.</span>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="collapsible-header">
+                                        Is the makeathon overnight?
+                                    </div>
+                                    <div class="collapsible-body">
+                                        <span>To ensure participant wellbeing and lab safety, there is <strong>no overnight building</strong>. Workspaces run from 09:00 to 23:00 on Saturday 23 January and reopen at 09:00 on Sunday 24 January so everyone gets a proper night's rest.</span>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sponsors Section -->
+            <div class="container">
+                <div class="section scrollspy" id="sponsors" style="padding-top: 2rem;">
+                    <div class="row">
+                        <h3 class="center">Sponsors &amp; Partners</h3>
+                        <p class="section-subtitle center">Supported by industry leaders and Imperial College London's engineering community.</p>
+                        <div class="row sponsorImgs">
+                            <div class="col s12 center" style="margin: 1rem 0;">
+                                <a href="https://www.mathworks.com/" rel="noopener" target="_blank">
+                                    <img src="static/event/images/sponsors/mathworks.png" alt="MathWorks" style="max-width: 380px; width: 100%; height: auto;"/>
+                                </a>
+                            </div>
+                        </div>
+                        <p class="center">
+                            Interested in sponsoring the 2027 Makeathon? Reach out to us at
+                            <a href="mailto:guilds.sponsorship@imperial.ac.uk" class="hoverLink">guilds.sponsorship@imperial.ac.uk</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Past Editions (2024 - 2026) Showcase & Review Links -->
+            <div class="container">
+                <div class="section scrollspy" id="past-editions" style="padding-top: 2rem;">
+                    <div class="row">
+                        <div class="col s12 center">
+                            <h3 class="center">Past Editions &amp; Reviews (2024–2026)</h3>
+                            <p class="section-subtitle">
+                                Explore our previous Extreme Engineering Challenge makeathons at Imperial College London.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col m3 s6">
+                            <div class="stat-card stat">
+                                <h4 class="stat-number">&gt;120</h4>
+                                <h6 class="stat-type">Makers per Edition</h6>
+                            </div>
+                        </div>
+                        <div class="col m3 s6">
+                            <div class="stat-card stat">
+                                <h4 class="stat-number">&gt;20</h4>
+                                <h6 class="stat-type">Hardware Prototypes</h6>
+                            </div>
+                        </div>
+                        <div class="col m3 s6">
+                            <div class="stat-card stat">
+                                <h4 class="stat-number">8</h4>
+                                <h6 class="stat-type">Engineering Depts</h6>
+                            </div>
+                        </div>
+                        <div class="col m3 s6">
+                            <div class="stat-card stat">
+                                <h4 class="stat-number">4th</h4>
+                                <h6 class="stat-type">Annual Edition in 2027</h6>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Past Editions Review Cards (2026 & 2025) -->
+                    <div class="row" style="margin-top: 16px;">
+                        <div class="col s12 m6">
+                            <div class="edition-card">
+                                <div class="edition-thumb" style="background-image: url('static/event/images/eec2026/hero-banner.jpg');">
+                                    <span class="edition-year-badge">2026 Edition &middot; Feb 21–22, 2026</span>
+                                </div>
+                                <div class="edition-body">
+                                    <div>
+                                        <h4 class="edition-title">2026 Makeathon Review: Snowfield Rescue Edition</h4>
+                                        <p class="edition-desc">
+                                            Hosted at CAGB 6th Floor and sponsored by MathWorks, teams designed and built cold-weather &amp; alpine rescue prototypes across a full weekend of rapid prototyping.
+                                        </p>
+                                    </div>
+                                    <button type="button" class="edition-link" onclick="openArchiveModal('2026')">View 2026 Makeathon Review &amp; Schedule &rarr;</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col s12 m6">
+                            <div class="edition-card">
+                                <div class="edition-thumb" style="background-image: url('static/event/images/eec2026/event-photos/lastyear1.png');">
+                                    <span class="edition-year-badge" style="background: #0077b6;">2025 Edition &middot; Feb 2025</span>
+                                </div>
+                                <div class="edition-body">
+                                    <div>
+                                        <h4 class="edition-title">2025 Makeathon Review &amp; Photo Gallery</h4>
+                                        <p class="edition-desc">
+                                            Over 120 student makers across more than 20 multidisciplinary teams built functioning hardware prototypes with 5 industry sponsors.
+                                        </p>
+                                    </div>
+                                    <button type="button" class="edition-link" onclick="openArchiveModal('2025')">View 2025 Photos &amp; Highlights &rarr;</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Always-Visible Photo Highlights Strip -->
+                    <div class="past-photo-grid">
+                        <div class="past-photo-card"><img src="static/event/images/eec2026/event-photos/lastyear1.png" alt="Past Event - Team Collaboration"/></div>
+                        <div class="past-photo-card"><img src="static/event/images/eec2026/event-photos/lastyear2.png" alt="Past Event - Building Prototypes"/></div>
+                        <div class="past-photo-card"><img src="static/event/images/eec2026/event-photos/lastyear3.png" alt="Past Event - Workshop"/></div>
+                        <div class="past-photo-card"><img src="static/event/images/eec2026/event-photos/lastyear4.png" alt="Past Event - Testing"/></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="page-footer primaryColor">
+            <div class="container scrollspy" id="contact">
+                <h3 class="row center white-text">Contact Us</h3>
+
+                <div class="row center contactBtns">
+                    <a href="mailto:guilds.events@imperial.ac.uk" class="waves-effect waves-light" rel="noopener" target="_blank" title="Email Us"><img src="static/event/images/social/email.svg" alt="Email" /></a>
+                    <a href="https://cgcu.co.uk/" class="waves-effect waves-light" rel="noopener" target="_blank" title="CGCU Website"><img src="static/event/images/social/website.svg" alt="CGCU Website" /></a>
+                    <a href="https://www.instagram.com/ic_cgcu/" class="waves-effect waves-light" rel="noopener" target="_blank" title="Instagram"><img src="static/event/images/social/instagram.svg" alt="Instagram"/></a>
+                    <a href="https://www.linkedin.com/company/city-and-guilds-college-union/" class="waves-effect waves-light" rel="noopener" target="_blank" title="LinkedIn"><img src="static/event/images/social/linkedin.svg" alt="LinkedIn"/></a>
+                </div>
+
+                <p class="center" style="color: #cfe8f3; padding-bottom: 16px;">
+                    Questions about the 2027 Makeathon? Email us at <a class="hoverLink" style="color: #90e0ef;" href="mailto:guilds.events@imperial.ac.uk">guilds.events@imperial.ac.uk</a>
+                </p>
+            </div>
+            <div class="footer-copyright center">
+                <div class="container">
+                    Copyright © 2027 The City &amp; Guilds College Union (CGCU) · Imperial College London
+                    <br />
+                    Based on <a href="https://github.com/ieeeuoft/hackathon-template.git" rel="noopener" target="_blank" style="color: #90e0ef;">ieeeuoft/hackathon-template</a> (GPL-3.0)
+                </div>
+            </div>
+        </footer>
+
+        <!-- In-Page Archive Review Modal (2026 & 2025) -->
+        <div id="archiveModalBackdrop" class="archive-modal-backdrop" onclick="if(event.target===this)closeArchiveModal()">
+            <div class="archive-modal">
+                <div class="archive-modal-header">
+                    <h4 id="archiveModalTitle">Past Edition Review</h4>
+                    <button type="button" class="archive-modal-close" onclick="closeArchiveModal()" aria-label="Close">&times;</button>
+                </div>
+                <div class="archive-modal-body" id="archiveModalContent2026" style="display: none;">
+                    <span class="edition-year-badge" style="display: inline-block; margin-bottom: 12px;">February 21–22, 2026 &middot; CAGB 6th Floor</span>
+                    <h3 style="margin-top: 0; font-size: 1.8rem;">Extreme Engineering Challenge 2026: Snowfield Rescue Edition</h3>
+                    <p style="color: #334e68; line-height: 1.65; margin: 14px 0 20px;">
+                        The 2026 edition challenged students from across Imperial's engineering departments to develop robust, practical hardware prototypes suitable for cold, high-risk snowfield rescue operations. Sponsored by <strong>MathWorks</strong>, the event included pre-event skill sessions (16–19 Feb), Friday's icebreaker &amp; induction (20 Feb), and a 2-day build sprint culminating in live demonstrations and awards.
+                    </p>
+                    <h5 style="font-weight: 800; color: #0a2540; margin: 20px 0 10px;">2026 Official Event Schedule</h5>
+                    <img src="static/event/images/eec2026/schedule2.jpg" alt="2026 Schedule" style="width: 100%; height: auto; border-radius: 12px; box-shadow: 0 4px 16px rgba(10,37,64,0.12); margin-bottom: 20px;" />
+                    <h5 style="font-weight: 800; color: #0a2540; margin: 20px 0 10px;">2026 Banner &amp; Visual Theme</h5>
+                    <img src="static/event/images/eec2026/hero-banner.jpg" alt="2026 Hero Banner" style="width: 100%; height: auto; border-radius: 12px;" />
+                </div>
+
+                <div class="archive-modal-body" id="archiveModalContent2025" style="display: none;">
+                    <span class="edition-year-badge" style="background: #0077b6; display: inline-block; margin-bottom: 12px;">2025 Makeathon &middot; Imperial College London</span>
+                    <h3 style="margin-top: 0; font-size: 1.8rem;">2025 CGCU Makeathon Review &amp; Gallery</h3>
+                    <p style="color: #334e68; line-height: 1.65; margin: 14px 0 20px;">
+                        The 2025 CGCU Makeathon brought together <strong>&gt;120 student makers</strong> across <strong>&gt;20 hardware projects</strong> supported by <strong>5 sponsors</strong>. Explore the event photography below from prototyping, workshops, testing, and final presentations:
+                    </p>
+                    <div class="archive-gallery-grid">
+                        <img src="static/event/images/eec2026/event-photos/lastyear1.png" alt="2025 Team Collaboration" />
+                        <img src="static/event/images/eec2026/event-photos/lastyear2.png" alt="2025 Building Prototypes" />
+                        <img src="static/event/images/eec2026/event-photos/lastyear3.png" alt="2025 Workshop" />
+                        <img src="static/event/images/eec2026/event-photos/lastyear4.png" alt="2025 Testing" />
+                        <img src="static/event/images/eec2026/event-photos/lastyear5.png" alt="2025 Presentations" />
+                        <img src="static/event/images/eec2026/event-photos/lastyear6.png" alt="2025 Finals" />
+                        <img src="static/event/images/eec2026/event-photos/lastyear7.png" alt="2025 Awards" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scripts -->
+        <script src="https://unpkg.ase.apple.com/jquery@3.5.1/dist/jquery.min.js"></script>
+        <script src="https://unpkg.ase.apple.com/materialize-css@1.0.0/dist/js/materialize.min.js"></script>
+        <script src="static/event/js/main.js"></script>
+        <script src="static/event/js/landing.js"></script>
+        <script>
+            // Fallback vanilla JS so countdown & FAQ work even offline without jQuery
+            (function () {
+                const now = new Date();
+                let target = eventStartDate;
+                const titleEl = document.getElementById("countdownTitle");
+                if (titleEl) {
+                    if (registrationOpenDate >= now) {
+                        target = registrationOpenDate;
+                        titleEl.textContent = "Registration Opens In";
+                    } else if (registrationCloseDate >= now) {
+                        target = registrationCloseDate;
+                        titleEl.textContent = "Registration Closes In";
+                    } else if (eventStartDate >= now) {
+                        target = eventStartDate;
+                        titleEl.textContent = "Event Starts In";
+                    }
+                    const days = Math.max(0, Math.ceil((target - now) / (1000 * 60 * 60 * 24)));
+                    const d1 = document.getElementById("day1");
+                    const d2 = document.getElementById("day2");
+                    const d3 = document.getElementById("day3");
+                    if (days > 99 && d1) {
+                        d1.textContent = Math.floor(days / 100);
+                    } else if (d1 && d1.parentElement) {
+                        d1.parentElement.style.display = "none";
+                    }
+                    if (d2) d2.textContent = Math.floor(days / 10) % 10;
+                    if (d3) d3.textContent = days % 10;
+                }
+            })();
+
+            function openArchiveModal(year) {
+                var backdrop = document.getElementById("archiveModalBackdrop");
+                var title = document.getElementById("archiveModalTitle");
+                var c2026 = document.getElementById("archiveModalContent2026");
+                var c2025 = document.getElementById("archiveModalContent2025");
+                if (year === "2026") {
+                    title.textContent = "2026 Makeathon Review — Snowfield Rescue Edition";
+                    c2026.style.display = "block";
+                    c2025.style.display = "none";
+                } else {
+                    title.textContent = "2025 Makeathon Review — Stats & Photo Gallery";
+                    c2026.style.display = "none";
+                    c2025.style.display = "block";
+                }
+                backdrop.classList.add("open");
+            }
+
+            function closeArchiveModal() {
+                var backdrop = document.getElementById("archiveModalBackdrop");
+                backdrop.classList.remove("open");
+            }
+        </script>
+    </body>
+</html>
