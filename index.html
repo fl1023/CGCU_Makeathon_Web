@@ -80,24 +80,93 @@
             .hero-section .hero-content { padding: 64px 20px 88px; }
             .hero-badge {
                 display: inline-block; padding: 7px 18px; border-radius: 999px;
-                background: rgba(0, 180, 216, 0.22); border: 1px solid rgba(144, 224, 239, 0.65);
+                background: rgba(0, 180, 216, 0.18); border: 1px solid rgba(144, 224, 239, 0.55);
                 backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-                color: #a8ecfa; font-size: 0.92rem; font-weight: 800; letter-spacing: 0.9px;
-                text-transform: uppercase; margin-bottom: 16px;
-                box-shadow: 0 4px 16px rgba(0, 180, 216, 0.18);
+                color: #b4f0ff; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.14em;
+                text-transform: uppercase; margin-bottom: 18px;
+                box-shadow: 0 4px 16px rgba(0, 180, 216, 0.16);
             }
-            .hero-section .hero-content h1,
-            .hero-section .hero-content h4,
-            .hero-section .hero-content h5 { text-shadow: 0 4px 18px rgba(1, 10, 22, 0.75); }
-            .hero-section .hero-content h1 { font-size: 3.45rem; font-weight: 800; margin-top: 8px; margin-bottom: 12px; line-height: 1.14; }
-            .hero-section .hero-content h4 { font-size: 2rem; font-weight: 600; color: #90e0ef !important; margin-top: 0; margin-bottom: 24px; }
-            .hero-section .hero-content h5 { font-size: 1.22rem; margin: 8px 0; font-weight: 500; color: #e6f6fc !important; }
-            .hero-highlights { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 30px; }
+            @font-face {
+                font-family: "SF Hello";
+                src: local("SFHello-Light");
+                font-weight: 300;
+            }
+            @font-face {
+                font-family: "SF Hello";
+                src: local("SFHello-Regular");
+                font-weight: 400;
+            }
+            @font-face {
+                font-family: "SF Hello";
+                src: local("SFHello-Medium");
+                font-weight: 500;
+            }
+            @font-face {
+                font-family: "SF Hello";
+                src: local("SFHello-Semibold");
+                font-weight: 600;
+            }
+            @font-face {
+                font-family: "SF Hello";
+                src: local("SFHello-Bold");
+                font-weight: 700;
+            }
+            .hero-section .hero-content h1 {
+                font-family: "SF Hello", "SFHello-Semibold", -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif !important;
+                font-size: 3.55rem; font-weight: 600; letter-spacing: -0.02em;
+                margin-top: 4px; margin-bottom: 10px; line-height: 1.1;
+                text-shadow: 0 6px 24px rgba(1, 10, 22, 0.8);
+            }
+            /* SF Hello Light Subtitle ('Deep Blue & Ocean Frontier Edition') */
+            .hero-edition-subtitle {
+                font-family: "SF Hello", "SFHello-Light", -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif !important;
+                font-style: normal; font-weight: 300; font-size: 2.15rem;
+                letter-spacing: 0.01em; line-height: 1.25;
+                color: #a8ecfa !important; margin: 4px 0 26px;
+                text-shadow: 0 4px 18px rgba(1, 12, 26, 0.85);
+            }
+            .hero-meta-row {
+                font-family: "SF Hello", "SFHello-Medium", -apple-system, BlinkMacSystemFont, sans-serif !important;
+            }
+            @media (max-width: 600px) {
+                .hero-section .hero-content h1 { font-size: 2.35rem; }
+                .hero-edition-subtitle { font-size: 1.75rem; }
+            }
+            /* Editorial Location & Date Metadata Block (No generic emojis) */
+            .hero-meta-block {
+                display: flex; flex-direction: column; gap: 11px;
+                margin: 0 0 28px; padding: 14px 0 14px 18px;
+                border-left: 2px solid rgba(125, 211, 252, 0.55);
+                background: linear-gradient(90deg, rgba(6, 30, 54, 0.48) 0%, rgba(6, 30, 54, 0) 100%);
+                border-radius: 0 10px 10px 0;
+            }
+            .hero-meta-row {
+                display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+                font-family: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+                color: #f0f9ff; font-size: 1.08rem; font-weight: 600; letter-spacing: 0.015em;
+                text-shadow: 0 2px 10px rgba(1, 10, 22, 0.75);
+            }
+            .hero-meta-icon {
+                width: 19px; height: 19px; stroke: #7dd3fc; stroke-width: 1.85;
+                fill: none; flex-shrink: 0; opacity: 0.95;
+            }
+            .hero-meta-sub {
+                font-size: 0.92rem; font-weight: 500; color: #a5d8f0;
+                letter-spacing: 0.01em; padding-left: 8px;
+                border-left: 1px solid rgba(165, 216, 240, 0.35);
+            }
+            .hero-highlights { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 32px; }
             .hero-pill {
-                background: rgba(8, 38, 66, 0.55); border: 1px solid rgba(144, 224, 239, 0.42);
+                display: inline-flex; align-items: center; gap: 9px;
+                background: rgba(7, 34, 60, 0.58); border: 1px solid rgba(144, 224, 239, 0.38);
                 backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-                color: #ffffff; padding: 7px 16px; border-radius: 999px; font-size: 0.94rem; font-weight: 600;
+                color: #f0f9ff; padding: 8px 16px; border-radius: 999px;
+                font-size: 0.88rem; font-weight: 600; letter-spacing: 0.02em;
                 box-shadow: 0 4px 14px rgba(2, 14, 28, 0.35);
+            }
+            .hero-pill-dot {
+                width: 7px; height: 7px; border-radius: 50%;
+                background: #38bdf8; box-shadow: 0 0 8px #38bdf8; flex-shrink: 0;
             }
             .section-subtitle { color: #3d5a73; max-width: 740px; margin: 8px auto 32px; font-size: 1.1rem; line-height: 1.6; }
             #aboutText p { margin: 18px 0; line-height: 1.65; }
@@ -405,19 +474,34 @@
             <div class="container">
                 <div class="section row" id="landing">
                     <div class="col s12 l8 hero-content">
-                        <span class="hero-badge">CGCU Sustainable Makeathon 2027</span>
+                        <span class="hero-badge">CGCU Makeathon Challenge 2027</span>
                         <h1 class="row header white-text">Extreme Engineering Challenge 2027</h1>
-                        <div class="row">
-                            <h4 class="header s12">Deep Blue &amp; Ocean Frontier Edition</h4>
+                        <div class="hero-edition-subtitle">Deep Blue &amp; Ocean Frontier Edition</div>
+
+                        <div class="hero-meta-block">
+                            <div class="hero-meta-row">
+                                <svg class="hero-meta-icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                    <circle cx="12" cy="10" r="3"></circle>
+                                </svg>
+                                <span>CAGB, 6th Floor &middot; Imperial College London</span>
+                            </div>
+                            <div class="hero-meta-row">
+                                <svg class="hero-meta-icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                                </svg>
+                                <span>23–24 January 2027</span>
+                                <span class="hero-meta-sub">Induction &amp; Team Briefing: Fri 22 Jan, 18:00</span>
+                            </div>
                         </div>
-                        <div class="row">
-                            <h5 class="white-text">&#128205; CAGB, 6th Floor, Imperial College London</h5>
-                            <h5 class="white-text">&#128197; January 23–24, 2027 &nbsp;&middot;&nbsp; <span style="font-size: 1rem; opacity: 0.9;">(Induction &amp; Team Briefing: Fri 22 Jan, 18:00)</span></h5>
-                        </div>
+
                         <div class="hero-highlights">
-                            <span class="hero-pill">&#127754; Tracks Revealed at Opening Ceremony</span>
-                            <span class="hero-pill">&#9881;&#65039; Open to All 8 Engineering Departments</span>
-                            <span class="hero-pill">&#127869;&#65039; Free Entry, Prototyping Materials &amp; All Meals</span>
+                            <span class="hero-pill"><span class="hero-pill-dot"></span>Tracks Revealed at Opening Ceremony</span>
+                            <span class="hero-pill"><span class="hero-pill-dot"></span>Open to All 8 Engineering Departments</span>
+                            <span class="hero-pill"><span class="hero-pill-dot"></span>Free Entry, Prototyping Materials &amp; All Meals</span>
                         </div>
                         <div class="row" style="margin-top: 10px;">
                             <a href="https://imperial.us6.list-manage.com/track/click?u=f97c3fd2706264981d91d7356&id=7fbf71f1bd&e=54a3f1992c" class="btn-large waves-effect waves-light colorBtn" style="margin-right: 12px; margin-bottom: 10px;" target="_blank" rel="noopener">Register Now</a>
@@ -436,7 +520,7 @@
                             <h3 class="center">About the 2027 Challenge</h3>
 
                             <p class="center">
-                                <strong>Extreme Engineering Challenge (CGCU Sustainable Makeathon 2027)</strong> is the City &amp; Guilds College Union's flagship multi-department sustainable engineering &amp; prototyping competition, designed to be accessible to students from <strong>all eight Engineering departments</strong> at Imperial College London.
+                                <strong>Extreme Engineering Challenge (CGCU Makeathon Challenge 2027)</strong> is the City &amp; Guilds College Union's flagship multi-department sustainable engineering &amp; prototyping competition, designed to be accessible to students from <strong>all eight Engineering departments</strong> at Imperial College London.
                             </p>
                             <p class="center">
                                 This year's <strong>Deep Blue &amp; Ocean Frontier Edition</strong> challenges teams to design, build, and test tangible prototypes tackling real-world marine sustainability, environmental monitoring, offshore infrastructure, and maritime resilience problems. Whether your strengths lie in structures, fluid dynamics, sustainable materials, chemical/environmental processes, bio-inspired systems, electronics, or software, every engineering discipline plays a vital role.
@@ -610,7 +694,7 @@
                             <ul class="collapsible">
                                 <li>
                                     <div class="collapsible-header">
-                                        What is the CGCU Sustainable Makeathon?
+                                        What is the CGCU Makeathon Challenge?
                                     </div>
                                     <div class="collapsible-body">
                                         <span>It is CGCU's flagship hands-on engineering competition where multidisciplinary student teams design, build, and test physical prototypes over a weekend. For 2027, our ocean-themed tracks welcome solutions ranging from mechanical, civil, chemical, and materials engineering to bioengineering, electronics, and computing.</span>
