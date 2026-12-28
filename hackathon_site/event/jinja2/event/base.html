@@ -23,7 +23,11 @@
     <body>
         <nav class="navbar primaryColor" role="navigation">
             <div class="nav-wrapper" style="padding: 0 20px;">
-                <a href="{{ url("event:index") }}" class="logoNav-link" style="position: absolute; top: 0; left: 16px; height: 64px; padding: 0; margin: 0; display: flex; align-items: center;"><video src="{{ static('event/images/eec2026/logo-animation.mp4') }}" class="logoNav" style="height: 52px; max-height: 52px; width: auto;" autoplay loop muted playsinline></video></a>
+                <a href="{{ url("event:index") }}" class="logoNav-link" style="position: absolute; top: 0; left: 20px; height: 64px; padding: 0; margin: 0; display: flex; align-items: center; gap: 14px; text-decoration: none;">
+                    <img src="{{ static('event/images/imperial-logo-white.png') }}" alt="Imperial College London" style="height: 19px; width: auto; display: block;" />
+                    <span style="width: 1px; height: 28px; background: rgba(255, 255, 255, 0.28); flex-shrink: 0;" aria-hidden="true"></span>
+                    <img src="{{ static('event/images/cgcu-crest.png') }}" alt="City &amp; Guilds College Union (CGCU)" style="height: 44px; width: auto; display: block;" />
+                </a>
 
                 {% block nav %}
                     <ul class="right hide-on-med-and-down">
@@ -43,7 +47,7 @@
                     </ul>
 
                     <ul id="nav-mobile" class="sidenav">
-                        <li class="logoNavSide"><a href="{{ url("event:index") }}"><video src="{{ static('event/images/eec2026/logo-animation.mp4') }}" autoplay loop muted playsinline style="width: 100%; max-width: 200px;"></video></a></li>
+                        <li class="logoNavSide" style="background: #0a2540; padding: 20px 24px; height: auto;"><a href="{{ url("event:index") }}" style="display: flex; align-items: center; gap: 12px; height: auto; padding: 0;"><img src="{{ static('event/images/imperial-logo-white.png') }}" alt="Imperial College London" style="height: 16px !important; width: auto;" /><span style="width: 1px; height: 24px; background: rgba(255, 255, 255, 0.28);" aria-hidden="true"></span><img src="{{ static('event/images/cgcu-crest.png') }}" alt="City &amp; Guilds College Union (CGCU)" style="height: 40px !important; width: auto;" /></a></li>
                         {{ self.nav_links() }}
                         {{ self.nav_logout_login_links() }}
                     </ul>
